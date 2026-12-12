@@ -1,5 +1,5 @@
 # tor-scrapy
-webcrawler using a tor-proxy, elasticsearch and scrapy
+Docker Compose demo using Scrapy and OpenSearch. OpenSearch and OpenSearch Dashboards are pinned to the same version. The bundled search stack disables authentication and is intended for a trusted test network only. Do not expose it to the internet.
 
 ## What you need
 - docker
@@ -25,7 +25,7 @@ docker-compose down
 ```
 
 ## Use
-To find something in your index, you can use kibana.
+To find something in your index, open OpenSearch Dashboards.
 Open the address in your browser:
 ```
 http://localhost:5601
@@ -33,5 +33,12 @@ http://localhost:5601
 As index pattern set __"crawler"__. Timefield name is __"timestamp"__.
 
 Then click on "discover" on the left side to see all found pages.
-To search for an entry, type the keywords into the kibana-search-bar on the top.
-To get an kibana introduction, you can go to this site: https://www.elastic.co/guide/en/kibana/current/introduction.html
+To search for an entry, type the keywords into the Dashboards search bar on the top.
+See the [OpenSearch Dashboards documentation](https://docs.opensearch.org/latest/dashboards/).
+
+## Upgrade and verification
+
+Use a new Compose project and a fresh data volume for this demo when moving from the old OpenSearch 2.4.1 images to 3.x. Do not point a 3.x container at the old data volume. Keep any existing data separately if you need it.
+
+CI checks the page parser with synthetic HTML and verifies index writes and reads against a disposable OpenSearch instance. The smoke test starts OpenSearch and Dashboards only. It never starts Tor or the crawler.
+
