@@ -1,10 +1,8 @@
-FROM python:3.9
+FROM python:3.13-slim
 
-RUN pip install --upgrade pip
-RUN pip install scrapy
-RUN pip install requests
-RUN mkdir /crawler
 WORKDIR /crawler
-ADD TorCrawler.py .
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY TorCrawler.py .
 
-CMD scrapy runspider TorCrawler.py
+CMD ["scrapy", "runspider", "TorCrawler.py"]

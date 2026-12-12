@@ -16,8 +16,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: '3.9'
-      - run: python -m pip install scrapy requests
+          python-version: '3.13'
+      - run: python -m pip install -r scrapy/requirements.txt
       - run: python -m unittest discover -s tests -v
   search-stack:
     name: OpenSearch and Dashboards smoke test
@@ -31,3 +31,14 @@ jobs:
         run: sudo sysctl -w vm.max_map_count=262144
       - name: Verify the demo search stack without Tor
         run: bash scripts/smoke-opensearch.sh
+  crawler-image:
+    name: Verify the Scrapy image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: docker build --tag tor-scrapy-ci scrapy
+      - name: Verify the installed version without starting the crawler
+        run: docker run --rm --network none --entrypoint scrapy tor-scrapy-ci version
