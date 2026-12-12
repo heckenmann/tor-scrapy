@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-name: "opensearchproject/opensearch"
+      - dependency-name: "opensearchproject/opensearch-dashboards"
+    groups:
+      opensearch-stack:
+        patterns:
+          - "opensearchproject/opensearch"
+          - "opensearchproject/opensearch-dashboards"
