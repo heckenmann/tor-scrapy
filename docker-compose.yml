@@ -42,7 +42,7 @@ services:
       - opensearch-data:/usr/share/opensearch/data
 
   dashboards:
-    image: 'opensearchproject/opensearch-dashboards:3.10.1'
+    image: 'opensearchproject/opensearch-dashboards:3.10.0'
     ports:
       - "5601:5601"
     environment:

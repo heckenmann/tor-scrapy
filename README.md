@@ -1,5 +1,5 @@
 # tor-scrapy
-Docker Compose demo using Scrapy and OpenSearch. OpenSearch and OpenSearch Dashboards are pinned to the same version. The bundled search stack disables authentication and is intended for a trusted test network only. Do not expose it to the internet.
+Docker Compose demo using Scrapy and OpenSearch. The demo pins OpenSearch and OpenSearch Dashboards to published images from the same minor release line (OpenSearch 3.10.1 and Dashboards 3.10.0). The bundled search stack disables authentication and is intended for a trusted test network only. Do not expose it to the internet.
 
 ## What you need
 - docker
